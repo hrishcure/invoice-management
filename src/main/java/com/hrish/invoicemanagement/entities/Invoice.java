@@ -22,6 +22,8 @@ public class Invoice {
     private BigDecimal subTotal;
     @Column(precision = 12, scale = 2)
     private BigDecimal discount;
+    @Column(name = "tax_rate", precision = 5, scale = 2)
+    private BigDecimal taxRate;
     @Column(name = "tax_amount", precision = 12, scale = 2)
     private BigDecimal taxAmount;
     @Column(name = "total_amount", precision = 12, scale = 2, nullable = false)
@@ -83,6 +85,12 @@ public class Invoice {
     }
     public void setDiscount(BigDecimal discount) {
         this.discount = discount;
+    }
+    public BigDecimal getTaxRate() {
+        return taxRate;
+    }
+    public void setTaxRate(BigDecimal taxRate) {
+        this.taxRate = taxRate;
     }
     public BigDecimal getTaxAmount() {
         return taxAmount;
